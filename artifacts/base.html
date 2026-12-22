@@ -1,0 +1,37 @@
+<style>
+  :root { --ink: #2b2118; --accent: #b5462a; --paper: #fbf6ef; --muted: #6f6258; }
+  body { margin: 0; font-family: Georgia, "Times New Roman", serif; color: var(--ink); background: var(--paper); }
+  main { max-width: 960px; margin: 0 auto; padding: 0 1.25rem 3rem; }
+  main > h1, main > p[data-manifest-id] { display: none; }
+  section[data-artifact-id] { margin: 2.5rem 0; }
+  h2 { color: var(--accent); border-bottom: 2px solid #e8d9c6; padding-bottom: .3rem; }
+  .sds-header { text-align: center; padding: 2.5rem 1rem 1.5rem; }
+  .sds-header h1 { font-size: 2.6rem; margin: 0; letter-spacing: .02em; }
+  .sds-header p { color: var(--muted); margin: .4rem 0 0; font-style: italic; }
+  .sds-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem; padding: .8rem; border-block: 1px solid #e8d9c6; }
+  .sds-nav a { color: var(--ink); text-decoration: none; font-family: system-ui, sans-serif; font-size: .95rem; }
+  .sds-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+  .sds-card { background: #fff; border: 1px solid #eadccb; border-radius: 10px; padding: 1rem 1.2rem; }
+  .sds-price { float: right; color: var(--accent); font-family: system-ui, sans-serif; }
+  .sds-tag { display: inline-block; font: 600 .75rem system-ui, sans-serif; background: #e6f2e1; color: #2f6b2a; border-radius: 999px; padding: .1rem .55rem; }
+  .sds-footer { margin-top: 3rem; text-align: center; color: var(--muted); font-size: .9rem; }
+  form.sds-form { display: grid; gap: .6rem; max-width: 420px; font-family: system-ui, sans-serif; }
+  form.sds-form input, form.sds-form select { padding: .5rem; border: 1px solid #cdbba6; border-radius: 6px; }
+  form.sds-form button { background: var(--accent); color: #fff; border: 0; padding: .6rem; border-radius: 6px; }
+</style>
+<header class="sds-header">
+  <h1>Sabores del Sur</h1>
+  <p>Cocina del sur de Chile · Temuco · Valdivia · Puerto Varas</p>
+</header>
+<nav class="sds-nav" aria-label="Secciones">
+  <a href="#carta">Carta</a>
+  <a href="#vegano">Menú vegano</a>
+  <a href="#reservas">Reservas</a>
+  <a href="#delivery">Delivery</a>
+  <a href="#eventos">Eventos</a>
+  <a href="#galeria">Galería</a>
+</nav>
+<div class="sds-footer">
+  <p>Cocina de temporada con productos de pequeños agricultores de La Araucanía y Los Ríos.</p>
+  <p>Abierto de martes a domingo, 12:30 a 23:00 · contacto@saboresdelsur.example</p>
+</div>

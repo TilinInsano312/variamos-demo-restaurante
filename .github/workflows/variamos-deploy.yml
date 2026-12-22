@@ -1,0 +1,68 @@
+# VariaMos SPL deployment workflow for GitHub Actions.
+#
+# Save this file as .github/workflows/variamos-deploy.yml on your default branch.
+# VariaMos pushes the tested build to the deployment branch and starts this
+# workflow with that exact commit. The workflow must not rebuild the product:
+# it only publishes the files VariaMos already tested.
+#
+# The example publishes to GitHub Pages. Enable it in Settings -> Pages ->
+# Source: "GitHub Actions". Replace the "Publish" job to deploy elsewhere.
+name: VariaMos deploy
+run-name: VariaMos ${{ inputs.variamos_execution_id }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      variamos_deploy_sha:
+        description: Commit on the deployment branch that holds the tested build
+        required: true
+      variamos_manifest_id:
+        description: Manifest of the tested build
+        required: true
+      variamos_execution_id:
+        description: VariaMos deployment execution (used to track this run)
+        required: true
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: variamos-deploy
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the tested build
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.variamos_deploy_sha }}
+          path: release
+      - name: Verify the VariaMos release record
+        env:
+          EXPECTED_MANIFEST: ${{ inputs.variamos_manifest_id }}
+        run: |
+          actual=$(jq -r .manifestId release/.variamos/release.json)
+          if [ "$actual" != "$EXPECTED_MANIFEST" ]; then
+            echo "Release manifest $actual does not match $EXPECTED_MANIFEST" >&2
+            exit 1
+          fi
+          rm -rf release/.git release/.variamos
+      - name: Package the tested files
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: release
+
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

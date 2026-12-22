@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "variamos-project/v1",
+  "status": "ready",
+  "project": {
+    "id": "sabores-del-sur",
+    "name": "Sabores del Sur",
+    "description": "Product line of websites for a southern Chilean restaurant chain. Each branch publishes the variant it needs: dine-in, delivery or full service."
+  },
+  "artifacts": [
+    { "id": "sabores-del-sur.base", "label": "Sitio base", "description": "Header, navigation, styles and footer shared by every variant.", "kind": "html-fragment", "version": "1.2.0",
+      "source": { "path": "artifacts/base.html" }, "requiresCapabilities": ["static-http"] },
+    { "id": "sabores-del-sur.carta", "label": "Carta", "description": "Main menu with starters, mains and desserts.", "kind": "html-fragment", "version": "1.1.0",
+      "source": { "path": "artifacts/carta.html" }, "dependsOn": ["sabores-del-sur.base"], "requiresCapabilities": ["static-http"] },
+    { "id": "sabores-del-sur.menu-vegano", "label": "Menú vegano", "description": "Plant-based dishes, shown next to the main menu.", "kind": "html-fragment", "version": "1.0.0",
+      "source": { "path": "artifacts/menu-vegano.html" }, "dependsOn": ["sabores-del-sur.carta"], "requiresCapabilities": ["static-http"] },
+    { "id": "sabores-del-sur.reservas", "label": "Reservas", "description": "Table booking form.", "kind": "html-fragment", "version": "1.0.0",
+      "source": { "path": "artifacts/reservas.html" }, "dependsOn": ["sabores-del-sur.base"], "requiresCapabilities": ["static-http"] },
+    { "id": "sabores-del-sur.delivery", "label": "Delivery", "description": "Delivery zones, times and order channels.", "kind": "html-fragment", "version": "1.0.0",
+      "source": { "path": "artifacts/delivery.html" }, "dependsOn": ["sabores-del-sur.base"], "requiresCapabilities": ["static-http"] },
+    { "id": "sabores-del-sur.eventos", "label": "Eventos privados", "description": "Private events and group menus.", "kind": "html-fragment", "version": "1.0.0",
+      "source": { "path": "artifacts/eventos.html" }, "dependsOn": ["sabores-del-sur.base"], "requiresCapabilities": ["static-http"] },
+    { "id": "sabores-del-sur.galeria", "label": "Galería", "description": "Photos of the dining room and dishes.", "kind": "html-fragment", "version": "1.0.0",
+      "source": { "path": "artifacts/galeria.html" }, "dependsOn": ["sabores-del-sur.base"], "requiresCapabilities": ["static-http"] }
+  ],
+  "profiles": [
+    { "id": "sabores-del-sur.local", "name": "Local tradicional", "builderAdapter": "static-site-v1", "testAdapter": "html-validation-v1",
+      "artifactIds": ["sabores-del-sur.base", "sabores-del-sur.carta", "sabores-del-sur.reservas", "sabores-del-sur.galeria"],
+      "requiredTargetCapabilities": ["docker", "static-http", "single-container"] },
+    { "id": "sabores-del-sur.solo-delivery", "name": "Cocina delivery", "builderAdapter": "static-site-v1", "testAdapter": "html-validation-v1",
+      "artifactIds": ["sabores-del-sur.base", "sabores-del-sur.carta", "sabores-del-sur.menu-vegano", "sabores-del-sur.delivery"],
+      "requiredTargetCapabilities": ["docker", "static-http", "single-container"] },
+    { "id": "sabores-del-sur.completo", "name": "Restaurante completo", "builderAdapter": "static-site-v1", "testAdapter": "html-validation-v1",
+      "requiredTargetCapabilities": ["docker", "static-http", "single-container"] }
+  ]
+}
